@@ -10,7 +10,7 @@
 If everything went well, you will see folder - `adxl_results` in your printer home directory (~/printer_data/config), into which the calibration results will be placed, as well as an already available macro from the macro panel on the main page of the Fluidd / Mainsail.
 And if for some reason not, then install [manually](/wiki/manual_install_en.md).
 
-2. Сonnect the accelerometer to the motor by screwing it in, this guarantees accurate vibration measurement.
+2. Connect the accelerometer to the motor by screwing it in, this guarantees accurate vibration measurement.
    However, it is possible to connect, as for example when measuring resonances, for input_shaper - to the print head / bed, depending on the type of printer, selected measuring axis, to collect vibrations.
    This method may give incorrect data if the mechanics are crooked, but on properly assembled printers, it is not inferior to the first.
 
