@@ -8,7 +8,7 @@
    bash ~/chopper-resonance-tuner/install.sh
 ```
 If everything went well, you will see folder - `adxl_results` in your printer home directory (~/printer_data/config), into which the calibration results will be placed, as well as an already available macro from the macro panel on the main page of the Fluidd / Mainsail.
-And if for some reason not, then install [manually](/wiki/manual_install_en.md).
+And if for some reason not, then install [manually](manual_install_en.md).
 
 2. Connect the accelerometer to the motor by screwing it in, this guarantees accurate vibration measurement.
    However, it is possible to connect, as for example when measuring resonances, for input_shaper - to the print head / bed, depending on the type of printer, selected measuring axis, to collect vibrations.
@@ -18,14 +18,14 @@ And if for some reason not, then install [manually](/wiki/manual_install_en.md).
 
    1. We determine the resonant speeds by entering the command `CHOPPER_TUNE FIND_VIBRATIONS=1` into the web terminal.
    2. After the macro is completed, the algorithm will automatically generate a table of data and graphics, place them in the `.../adxl_results/chopper_magnitude/` directory, download and open `interactive_plot_*.html`, and see the following picture -
-   ![](/wiki/pictures/img_1.png)
+   ![](/pictures/img_1.png)
    The graph will usually show 2 peaks, at a speed of about 50mm/s and 100mm/s - these are resonant speeds, we need the lowest of these speeds, for example, 55mm/s.
    3. Run the macro to iterate through all the chopper options at the previously selected speed, the command will look like this
    -`CHOPPER_TUNE MIN_SPEED=55 MAX_SPEED=55`. **Check the availability of free space on the host**, possible /tmp folder limit on hosts with 1GB of RAM, about ~700mb is required for data.
    The data collection time will take approximately two hours (depending on kinematics), after completion we open the graph in the same way as the previous time, we get a graph of the form -
-   ![](/wiki/pictures/img_2.png)
+   ![](/pictures/img_2.png)
    In this example, the minimum vibrations are at TBL=0 and TOFF=8. Let's enlarge this area.
-   ![](/wiki/pictures/img_3.png)
+   ![](/pictures/img_3.png)
    4. Select the chopper option with the minimum magnitude value - these are the required parameters. It is also necessary to take into account that with large values of `TBL` and `TOFF` the motor frequency decreases, which leads to the appearance of nasty high frequency noise. 
    If the vibration decreases with the occurrence of this phenomenon, move to a pleasant range of work between vibrations and noise, by using the program functionality (entering the registers ranges you need into the macro parameters), if this bothers you. If not, then it would be preferable to leave the high-frequency squeak.
    We enter them into the drivers section in printer.cfg, example -

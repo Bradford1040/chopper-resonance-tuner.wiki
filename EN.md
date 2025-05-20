@@ -17,7 +17,7 @@ Why is it needed?
 ## Assistance
 We welcome contributions from the community! If you have experience and advice on tuning stepper motors, do not hesitate to share the material with us. Provide information about the tested stepper motors.
 
-### Further [instructions](/wiki/wiki.md), good luck!
+### Further [instructions](wiki.md), good luck!
 
 ### [Support](https://ko-fi.com/altzbox) project
 
